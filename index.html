@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research Collaboration Catalog</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Papa Parse for CSV parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <!-- Leaflet for the map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Research Collaboration Catalog</h1>
+    <p class="tagline">Filter by faculty, collaborators, institutions, countries, and project name.</p>
+  </header>
+
+  <section id="alerts" class="alerts" aria-live="polite"></section>
+
+  <section class="controls">
+    <div class="control">
+      <label for="filter-faculty">Faculty name</label>
+      <select id="filter-faculty"><option value="">All</option></select>
+    </div>
+    <div class="control">
+      <label for="filter-collab">Collaborators</label>
+      <select id="filter-collab"><option value="">All</option></select>
+    </div>
+    <div class="control">
+      <label for="filter-inst">Institutions</label>
+      <select id="filter-inst"><option value="">All</option></select>
+    </div>
+    <div class="control">
+      <label for="filter-country">Countries</label>
+      <select id="filter-country"><option value="">All</option></select>
+    </div>
+    <div class="control">
+      <label for="filter-project">Research project name</label>
+      <select id="filter-project"><option value="">All</option></select>
+    </div>
+    <div class="control control--grow"></div>
+    <button id="btn-clear" class="btn">Clear Filters</button>
+  </section>
+
+  <section class="map-wrap">
+    <div id="map" aria-label="Project locations"></div>
+  </section>
+
+  <main>
+    <div id="cards" class="cards" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <small>Data source: <code>data/projects.csv</code> • Update that file to refresh this site.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
